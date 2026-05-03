@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Best Friend Simmy</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff0f3;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Falling Petals CSS */
+        .petal {
+            position: absolute;
+            background-color: #ffb7c5;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.7;
+            z-index: 1;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .slide { display: none; animation: fadeIn 0.8s ease; }
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: #ff4d6d; font-size: 2.2rem; }
+        p { color: #594e52; line-height: 1.6; font-size: 1rem; }
+        
+        .gif-box { width: 100%; height: 180px; margin-bottom: 15px; border-radius: 15px; overflow: hidden; }
+        .gif-box img { width: auto; 
+    height: auto; 
+    max-width: 100%; 
+    max-height: 180px; 
+    display: block;
+    margin: 0 auto;
+    object-fit: contain; }
+
+        .our-photo { 
+            width: 150px; height: 150px; border-radius: 50%; border: 5px solid #ff4d6d; 
+            margin: 0 auto 15px; object-fit: cover;
+        }
+
+        .btn {
+            background-color: #ff4d6d; color: white; border: none;
+            padding: 12px 25px; border-radius: 50px; cursor: pointer;
+            font-weight: 600; margin-top: 15px; transition: 0.3s;
+        }
+
+        #noBtn { position: fixed; /* This is the most important line */
+    background-color: #a2a2a2;
+    padding: 12px 25px;
+    border-radius: 50px;
+    z-index: 9999; /* This ensures it stays on top of everything }
+    </style>
+</head>
+<body>
+
+    <div id="petals"></div>
+
+    <div class="container">
+        <div class="slide active" id="s1">
+            <div class="gif-box"><img src="https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyNzZlN3M5MmszaG44Y3ltNzR0cjBteHU4cHRjcGZlZHJlaTdhenZjeiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/XYEEvoX0Ub69ZgN9ai/giphy.gif"></div>
+            <h1>Hey Simmy...</h1>
+            <p>I have something I really need to say to you. Please read this until the end.</p>
+            <button class="btn" onclick="next(2)">Open Message ❤️</button>
+        </div>
+
+        <div class="slide" id="s2">
+            <div class="gif-box"><img src="https://media1.tenor.com/m/mmsvp_XJVVwAAAAC/milk-and-mocha.gif"></div>
+            <h1>I Messed Up</h1>
+            <p>Are yaar aise kon naaraz hota hai yaar .</p>
+            <button class="btn" onclick="next(3)">Next</button>
+        </div>
+
+        <div class="slide" id="s3">
+            <div class="gif-box"><img src="https://media.tenor.com/4y_gjk4gIxQAAAAi/cosytales-couple.gif"></div>
+            <h1>I Miss You</h1>
+            <p>do din se baat nahi Hui hai yaar 🥺..</p>
+            <button class="btn" onclick="next(4)">Keep Reading</button>
+        </div>
+
+        <div class="slide" id="s4">
+            <div class="gif-box"><img src="https://media1.tenor.com/m/9ygUhsBbrtIAAAAC/animated-teary-eyed.gif"></div>
+            <h1>A Promise</h1>
+            <p>I promise to listen more, understand better, and never hurt you intentionally again pakka wala promise .</p>
+            <button class="btn" onclick="next(5)">Click me</button>
+        </div>
+
+        <div class="slide" id="s5">
+            <div class="gif-box"><img src="https://media1.tenor.com/m/M4w-PQM-eiIAAAAd/puppy-eyes.gif"></div>
+            <h1>Forgive Me?</h1>
+            <p>Can we please put this behind us and be "us" again? 🥺</p>
+            <button class="btn" onclick="showFinal()">Yes ❤️</button>
+            <button class="btn" id="noBtn" onmouseover="shuffle()" ontouchstart="shuffle()">No 😢</button>
+        </div>
+
+        <div class="slide" id="sFinal">
+            <img src="https://i.postimg.cc/HsFBvhVb/Snapchat-522990969.jpg" class="our-photo" alt="Us">
+            <h1>Thank You, Simmy!</h1>
+            <p id="personalMessage">You are the best friend anyone could ask for. I'm so lucky to have you in my life. or aage aisa kuch nahi hoga.😁😁  💖</p>
+            <p><i>(Music is playing for you🩵🩵🩵...)</i></p>
+            <audio id="music" loop>
+                <source src="https://www.image2url.com/r2/default/audio/1777784349863-b87a00bd-cd3d-4959-8800-dc33d9f0e43b.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        // Slide Navigation
+        function next(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('s' + n).classList.add('active');
+        }
+
+        // Show final slide and play music
+        function showFinal() {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('sFinal').classList.add('active');
+            document.getElementById('music').play();
+        }
+
+        // Runaway Button Logic
+        function shuffle() {
+    const btn = document.getElementById('noBtn');
+    
+    // This part calculates the screen size
+    const screenWidth = window.innerWidth;
+    const screenHeight = window.innerHeight;
+
+    // This generates random numbers
+    const randomX = Math.random() * (screenWidth - btn.offsetWidth);
+    const randomY = Math.random() * (screenHeight - btn.offsetHeight);
+
+    // This physically moves the button
+    btn.style.left = randomX + 'px';
+    btn.style.top = randomY + 'px';
+}
+
+        // Falling Petals Logic
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+            petal.style.width = Math.random() * 15 + 10 + 'px';
+            petal.style.height = petal.style.width;
+            document.getElementById('petals').appendChild(petal);
+            setTimeout(() => petal.remove(), 5000);
+        }
+        setInterval(createPetal, 300);
+    </script>
+</body>
+</html>
